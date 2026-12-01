@@ -4,15 +4,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
-const projects = await getCollection('projects');
+const projectOrder = ['k8s-guard', 'search-visibility', 'byo-ui', 'lnkib', 'localmind', 'localmind-addons'];
+const projects = (await getCollection('projects')).sort((a, b) => {
+  const ai = projectOrder.indexOf(a.id);
+  const bi = projectOrder.indexOf(b.id);
+  return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+});
 ---
 
-<BaseLayout title="프로젝트 — Shaul Kim" description="실제로 사용하고 개선하는 프로젝트를 하나씩 소개합니다.">
+<BaseLayout title="프로젝트 — 김지훈 (Shaul Kim)" description="매주 1개씩 실무와 개발 생태계에 도움이 되는 오픈소스와 실제 운영 프로덕트를 만들어 공개합니다.">
   <Header />
   <main class="container section">
-    <p class="eyebrow">실제로 사용하고 있는 것들</p>
+    <p class="eyebrow">오픈소스 · 라이브 프로덕트</p>
     <h1>프로젝트</h1>
-    <p class="intro">예시가 아닌 실제 작업만 기록합니다. 문제를 발견한 이유부터 사용하는 흐름, 현재 상태까지 비개발자도 이해할 수 있도록 설명합니다.</p>
+    <p class="intro">매주 1개씩 실무와 개발 생태계에 도움이 되는 오픈소스나 도구를 만들어 공개하는 것을 목표로, 직접 사용하고 검증한 실제 작업만 기록합니다.</p>
     <div class="project-grid">
       {projects.map(({ data, id }) => <ProjectCard {...data} href={`/projects/${id}`} />)}
     </div>
@@ -21,7 +26,7 @@ const projects = await getCollection('projects');
 
 <style lang="scss">
   h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 400; letter-spacing: -.04em; }
-  .intro { max-width: 42rem; margin: var(--space-4) 0 var(--space-12); color: var(--color-muted); font-size: var(--text-lg); }
+  .intro { max-width: 44rem; margin: var(--space-4) 0 var(--space-12); color: var(--color-muted); font-size: var(--text-lg); }
   .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
   @media (max-width: 44rem) { .project-grid { grid-template-columns: 1fr; } }
 </style>

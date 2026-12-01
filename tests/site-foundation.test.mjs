@@ -261,7 +261,14 @@ test('실제 글과 실제 프로젝트만 콘텐츠 컬렉션에 남는다', ()
     'sdd-5docs-execution.md',
     'verification-checklist.md',
   ]);
-  assert.deepEqual(projects, ['localmind-addons.md', 'localmind.md']);
+  assert.deepEqual(projects, [
+    'byo-ui.md',
+    'k8s-guard.md',
+    'lnkib.md',
+    'localmind-addons.md',
+    'localmind.md',
+    'search-visibility.md',
+  ]);
   assert.equal(existsSync(new URL('../src/pages/blog/[...slug].astro', import.meta.url)), true);
 });
 
@@ -531,4 +538,28 @@ test('LocalMind 상세 페이지는 비개발자 설명과 접근 가능한 시�
   assert.match(detailPage, /\.source-link[^}]+background: var\(--color-ink\)/);
   assert.match(detailPage, /<Content \/>/);
   assert.match(card, /href\?: string/);
+});
+
+test('웹 이력서 페이지(/resume)와 헤더 탐색, 공개 오픈소스 프로젝트를 제공한다', () => {
+  const header = read('src/components/Header.astro');
+  const resume = read('src/pages/resume.astro');
+  const home = read('src/pages/index.astro');
+  const tokenSource = read('src/styles/tokens/_index.scss');
+
+  assert.match(header, /href: '\/resume'/);
+  assert.match(home, /href="\/resume"/);
+  assert.match(home, /대표 엔지니어링 성과/);
+  assert.match(resume, /AI 프로덕트 엔지니어/);
+  assert.match(resume, /끊임없는 학습과 협업으로 가치를 창출하는 백엔드 개발자/);
+  assert.match(resume, /매주 1개씩/);
+  assert.match(resume, /@media print/);
+  assert.doesNotMatch(resume, /010-4508|4508-7885/);
+
+  for (const slug of ['search-visibility', 'byo-ui', 'k8s-guard', 'lnkib']) {
+    assert.equal(existsSync(new URL(`../src/content/projects/${slug}.md`, import.meta.url)), true);
+  }
+
+  const definedTokens = new Set([...tokenSource.matchAll(/(--[\w-]+):/g)].map(([, token]) => token));
+  const usedTokens = [...`${home}\n${resume}`.matchAll(/var\((--[\w-]+)/g)].map(([, token]) => token);
+  assert.deepEqual(usedTokens.filter((token) => !definedTokens.has(token)), []);
 });

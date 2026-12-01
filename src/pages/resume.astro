@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+
+const skillGroups = [
+  { label: 'Backend', items: 'PHP (Laravel), Java (Spring Boot, JPA), Python (FastAPI), TypeScript (Node.js)' },
+  { label: 'Data · Messaging', items: 'MySQL, PostgreSQL, Redis, Kafka, AWS SQS' },
+  { label: 'Infra · Observability', items: 'Docker, AWS (EC2, Lambda, Route53), Grafana, Prometheus, Loki, Sentry' },
+  { label: 'AI · Automation', items: 'Gemini API, Claude Agent SDK, MCP, Chrome Extension' },
+];
+
+const experiences = [
+  {
+    company: '아토모스',
+    role: 'AI 프로덕트 엔지니어 (과장)',
+    period: '2026.04 – 현재',
+    summary: 'PKPK 플랫폼의 AI 프로덕트·업무 자동화·지급 정산 백엔드를 개발하고 있습니다.',
+    bullets: [
+      '지급 웹훅이 응답보다 먼저 도착하거나 중복 수신되는 문제를 원문 보류 저장 후 재조정 구조와 동일 참조값 재요청 설계로 방어하고, 중복·순서 역전 회귀 테스트 14개를 구축했습니다.',
+      '조회마다 실행되던 계약 COUNT 집계를 사전 집계 테이블로 전환하고, 지급·취소 시 원자적 이동과 재계산 일치 검증을 적용했습니다.',
+      '마케터와 협업해 Instagram 공식 API 기반 AI 반자동 응대와 Chrome 확장(문구 발송·계약 조회)을 연결해 1개월 만에 사내 출시했습니다.',
+      'Python·FastAPI·Gemini API로 캠페인별 크리에이터 평가 점수 산출 기능을 구현해 광고주 추천에 활용하고, 토스 이체 내역 월 1회 자동 수집·대조로 월 정산 확인 공수를 줄였습니다.',
+      '기획·운영팀이 현재 코드와 읽기 전용 DB를 기준으로 정책과 API 계약을 직접 조회할 수 있는 Slack 봇(피클)을 구성해 단순 문의를 줄였습니다.',
+    ],
+  },
+  {
+    company: '에어텔닷컴',
+    role: '풀스택 개발·운영 매니저 (복귀 재직)',
+    period: '2024.04 – 2026.01',
+    summary: '여행 이커머스 플랫폼의 결제·환불·거래처 정산 도메인과 사내 인프라 운영을 맡았습니다.',
+    bullets: [
+      '흩어져 있던 SMS·알림톡 발송을 발송·결과 조회 스케줄러 분리 구조와 다층 실패 대응으로 통합해, 하루 알림톡 4~5천 건·SMS 약 200건을 최종 실패율 0.1% 이하로 처리하고 마케팅 발송 개발 요청을 없앴습니다.',
+      '수동으로 처리하던 항공 예약·발권을 GDS REST/XML 연동으로 자동화하고 항공사별 응답 차이를 Strategy·공통 DTO로 정규화해 하루 최대 10건을 자동 처리했습니다.',
+      '기획자·디자이너와 협업해 고객 웹사이트 전면 개편(약 4개월)의 구현과 QA를 전담하고, 캐싱을 적용해 주요 페이지·랜딩 로딩 속도를 개선했습니다.',
+      '문서가 없던 사내 IDC 서버 7대의 개발환경을 Docker로 표준화하고 Grafana·Prometheus·Loki·Sentry 기반 모니터링을 구축했습니다.',
+    ],
+  },
+  {
+    company: '백패커(아이디어스)',
+    role: '백엔드 개발 (마케팅 도메인)',
+    period: '2022.03 – 2024.02',
+    summary: "핸드메이드 이커머스 '아이디어스'의 쿠폰·이벤트·기획전·포인트 백엔드를 담당했습니다.",
+    bullets: [
+      '블랙프라이데이(일 12만 명) 선착순 쿠폰 발급에 Redis DECR과 조합 키 SETNX 기반 직렬화를 적용해 DB 기준 중복·초과 발급 0건을 검증했습니다.',
+      '상품 후기·댓글 도메인을 PHP에서 Java·Spring Boot로 Kafka Dual Write 무중단 이관해 데이터 불일치 0건으로 전환했습니다.',
+      "이벤트별 세그먼트 보상 조건과 금액을 어드민 설정으로 분리해 기획자가 배포 없이 보상 기준을 변경할 수 있게 했고, 프로모션('작가냥 키우기') 피크 트래픽에 대비해 사전 스케일아웃과 모니터링을 적용했습니다.",
+    ],
+  },
+  {
+    company: '(주)마케팅하이랜즈',
+    role: '백엔드 개발',
+    period: '2021.09 – 2022.01',
+    summary: '에어텔닷컴 인수에 따른 소속 이동으로 B2C 숙소 예약 플랫폼(렛스테이) 관리자 백엔드 개발과 기존 여행 서비스 유지보수·인수인계를 맡았습니다.',
+    bullets: [],
+  },
+  {
+    company: '에어텔닷컴',
+    role: '풀스택 개발 (첫 재직)',
+    period: '2020.02 – 2021.09',
+    summary: '쿠폰·포인트·이벤트 페이지와 운영 백오피스를 개발하고, 국내 감성숙소 예약 플랫폼 출시에서 객실·예약 관리를 담당했습니다.',
+    bullets: [],
+  },
+];
+
+const openSourceProjects = [
+  {
+    name: 'Search Visibility',
+    href: '/projects/search-visibility',
+    live: 'https://search-visibility.js.org/',
+    repo: 'https://github.com/shaul1991/search-visibility',
+    desc: '외부 의존성 없는 Node.js 18+ SEO·AI 검색 가시성 진단 CLI, BFS 내부 링크 크롤러, 로컬 stdio MCP 서버, Cloudflare Worker 라이브 웹 체크리스트(리다이렉트 홉별 SSRF 방어, 자동화 테스트 94개 통과, MIT).',
+  },
+  {
+    name: 'BYO-UI',
+    href: '/projects/byo-ui',
+    live: 'https://byo-ui.io/',
+    repo: 'https://github.com/shaul1991/byo-ui',
+    desc: '경로 단위 격리와 CSP iframe 샌드박스로 사용자가 자신의 UI를 브라우저에서 직접 로드하는 Client-Hosted UI 레퍼런스 서버·Cloudflare Worker 데모·Chrome 확장(MIT).',
+  },
+  {
+    name: 'k8s-guard',
+    href: '/projects/k8s-guard',
+    repo: 'https://github.com/shaul1991/k8s-guard',
+    desc: 'Kubernetes YAML, Dockerfile, Terraform 설정의 운영·보안·비용 함정을 배포 전에 점검하고 AI 수정 프롬프트를 생성하는 Zero-dependency 감사 CLI & 로컬 stdio MCP 서버(MIT).',
+  },
+  {
+    name: 'lnkib.com',
+    href: '/projects/lnkib',
+    live: 'https://lnkib.com/about',
+    desc: 'Instagram 댓글 키워드 기반 공개 답글·자동 DM과 링크인바이오를 연결하는 크리에이터 운영 자동화 서비스(기획·개발·운영 및 실제 계정 검증).',
+  },
+];
+
+const contextGroups = [
+  {
+    label: '이력서 목차',
+    items: [
+      { href: '#summary', label: '소개' },
+      { href: '#skills', label: '주요 기술' },
+      { href: '#experience', label: '주요 경력' },
+      { href: '#opensource', label: '오픈소스 · 프로젝트' },
+      { href: '#education', label: '학력 · 활동' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="이력서 — 김지훈 (Shaul Kim)"
+  description="백엔드 · AI 프로덕트 엔지니어 김지훈의 웹 이력서. 결제·정산, 대용량 프로모션, 무중단 이관, 사내 운영 자동화 및 오픈소스 경력."
+>
+  <Header contextGroups={contextGroups} />
+  <main class="container resume-page">
+    <header class="resume-hero" id="summary">
+      <div class="resume-title-row">
+        <div>
+          <p class="eyebrow">Resume · 약 4년 10개월 (2026-12 기준)</p>
+          <h1>김지훈</h1>
+          <p class="resume-role">백엔드 · AI 프로덕트 엔지니어</p>
+        </div>
+        <div class="resume-actions no-print">
+          <button type="button" class="print-btn" data-print-resume>PDF / 인쇄</button>
+          <a class="repo-btn" href="https://github.com/shaul1991" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <ul class="contact-list" aria-label="연락처 및 링크">
+        <li><a href="mailto:shaul1991@gmail.com">shaul1991@gmail.com</a></li>
+        <li><a href="https://github.com/shaul1991" target="_blank" rel="noreferrer">github.com/shaul1991</a></li>
+        <li><a href="https://shaul1991.github.io">shaul1991.github.io</a></li>
+        <li><a href="https://lnkib.com/about" target="_blank" rel="noreferrer">lnkib.com</a></li>
+      </ul>
+
+      <div class="resume-intro">
+        <p>끊임없는 학습과 협업으로 가치를 창출하는 백엔드 개발자입니다.</p>
+        <p>AI 시대에 단순한 코더가 아닌, 도메인/비즈니스 문제를 정의하고 해결하는 개발자로 성장하고자 합니다. AI를 활용하여 반복 작업을 효율화하고, 더 많은 시간을 문제 해결과 의사소통에 투자합니다. 매주 1개씩 실무와 개발 생태계에 도움이 되는 오픈소스나 도구를 직접 만들어 공개하는 것을 목표로, 학습한 내용을 동작하는 결과물로 검증하고 공유하고 있습니다.</p>
+      </div>
+    </header>
+
+    <section id="skills" class="resume-section">
+      <h2>주요 기술</h2>
+      <dl class="skill-list">
+        {skillGroups.map((group) => (
+          <div class="skill-row">
+            <dt>{group.label}</dt>
+            <dd>{group.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="experience" class="resume-section">
+      <h2>주요 경력</h2>
+      <div class="experience-list">
+        {experiences.map((exp) => (
+          <article class="exp-item">
+            <div class="exp-header">
+              <div>
+                <h3>{exp.company}</h3>
+                <p class="exp-role">{exp.role}</p>
+              </div>
+              <time class="exp-period">{exp.period}</time>
+            </div>
+            <p class="exp-summary">{exp.summary}</p>
+            {exp.bullets.length > 0 && (
+              <ul class="exp-bullets">
+                {exp.bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="opensource" class="resume-section">
+      <h2>오픈소스 · 개인 프로젝트</h2>
+      <div class="oss-list">
+        {openSourceProjects.map((project) => (
+          <article class="oss-item">
+            <div class="oss-header">
+              <h3><a href={project.href}>{project.name}</a></h3>
+              <div class="oss-links">
+                {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live ↗</a>}
+                {project.repo && <a href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              </div>
+            </div>
+            <p>{project.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="education" class="resume-section">
+      <h2>학력 · 활동 · 기타</h2>
+      <ul class="misc-list">
+        <li><strong>학력:</strong> 울산대학교 경영정보학과 졸업 (2018.02)</li>
+        <li><strong>이전 초기 경력:</strong> 유파운드(결제 플랫폼 운영·개발, 2019.04–2020.01), 아이넷피아커뮤니케이션(웹사이트 운영·유지보수, 2018.08–2018.12)</li>
+        <li><strong>활동:</strong> 주 1회 오픈소스·실용 도구 제작 및 공개 실천 · Laravel 한국어 문서 번역 기여 · Modern PHP 모임 참여·발표 · 홈 서버 셀프 호스팅 운영</li>
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print());
+</script>
+
+<style lang="scss">
+  .resume-page { max-width: 56rem; padding-block: var(--space-12) var(--space-16); }
+  .resume-hero { padding-bottom: var(--space-8); border-bottom: 1px solid var(--color-line); }
+  .resume-title-row { display: flex; gap: var(--space-6); align-items: start; justify-content: space-between; }
+  h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; }
+  .resume-role { margin: var(--space-2) 0 0; color: var(--color-accent-strong); font-size: var(--text-lg); font-weight: 700; }
+  .resume-actions { display: flex; gap: var(--space-2); }
+  .print-btn, .repo-btn { display: inline-flex; min-height: 2.5rem; align-items: center; padding-inline: var(--space-4); border-radius: 99rem; font-size: var(--text-sm); font-weight: 800; cursor: pointer; text-decoration: none; }
+  .print-btn { color: var(--color-surface); background: var(--color-ink); border: 0; }
+  .repo-btn { color: var(--color-ink); border: 1px solid var(--color-line-strong); }
+  .contact-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding: 0; margin: var(--space-6) 0 0; list-style: none; font-size: var(--text-sm); }
+  .contact-list a { color: var(--color-muted); text-decoration: none; }
+  .contact-list a:hover { color: var(--color-accent-strong); }
+  .resume-intro { margin-top: var(--space-6); color: var(--color-ink); font-size: var(--text-base); }
+  .resume-intro p { margin: 0 0 var(--space-3); }
+  .resume-intro p:last-child { margin-bottom: 0; color: var(--color-muted); }
+
+  .resume-section { padding-block: var(--space-8); border-bottom: 1px solid var(--color-line); }
+  .resume-section:last-child { border-bottom: 0; }
+  h2 { margin: 0 0 var(--space-6); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; letter-spacing: -.02em; }
+
+  .skill-list { display: grid; gap: var(--space-3); margin: 0; }
+  .skill-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
+  .skill-row dt { font-size: var(--text-sm); font-weight: 800; color: var(--color-ink); }
+  .skill-row dd { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+  .experience-list { display: grid; gap: var(--space-8); }
+  .exp-item { display: grid; gap: var(--space-3); }
+  .exp-header { display: flex; gap: var(--space-4); align-items: baseline; justify-content: space-between; }
+  .exp-header h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 400; }
+  .exp-role { margin: var(--space-1) 0 0; color: var(--color-accent-strong); font-size: var(--text-sm); font-weight: 700; }
+  .exp-period { color: var(--color-muted); font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
+  .exp-summary { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+  .exp-bullets { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2rem; font-size: var(--text-sm); color: var(--color-ink); }
+
+  .oss-list { display: grid; gap: var(--space-4); }
+  .oss-item { padding: var(--space-4) var(--space-6); background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+  .oss-header { display: flex; gap: var(--space-4); align-items: baseline; justify-content: space-between; margin-bottom: var(--space-2); }
+  .oss-header h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 400; }
+  .oss-header h3 a { text-decoration: none; }
+  .oss-links { display: flex; gap: var(--space-3); font-size: var(--text-xs); font-weight: 800; }
+  .oss-links a { color: var(--color-accent-strong); text-decoration: none; }
+  .oss-item p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+
+  .misc-list { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2rem; font-size: var(--text-sm); color: var(--color-muted); }
+  .misc-list strong { color: var(--color-ink); }
+
+  @media (max-width: 44rem) {
+    .resume-title-row, .exp-header { flex-direction: column; align-items: start; }
+    .skill-row { grid-template-columns: 1fr; gap: var(--space-1); }
+  }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), .no-print { display: none !important; }
+    .resume-page { max-width: 100%; padding-block: 0; }
+    .oss-item { break-inside: avoid; }
+  }
+</style>

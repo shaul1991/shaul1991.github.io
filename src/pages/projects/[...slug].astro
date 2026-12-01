@@ -12,19 +12,23 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const projectFacts = project.data.facts ?? ['직접 사용하며 개선 중', '단일 기기 · 선택적 서버', '2026년 시작'];
 const projectInitials = project.data.initials ?? project.data.title.slice(0, 2).toUpperCase();
-const sectionLinks = [
-  { href: '#problem', label: '시작한 이유' },
-  { href: '#change', label: '무엇이 달라지나' },
-  { href: '#how-it-works', label: '사용 흐름' },
-  { href: '#architecture', label: '구조' },
-  { href: '#value', label: '가치' },
-  { href: '#status', label: '현재 상태' },
+const allSectionLinks = [
+  { id: 'problem', href: '#problem', label: '시작한 이유', group: '이해하기' },
+  { id: 'change', href: '#change', label: '무엇이 달라지나', group: '이해하기' },
+  { id: 'how-it-works', href: '#how-it-works', label: '사용 흐름', group: '작동 방식' },
+  { id: 'architecture', href: '#architecture', label: '구조', group: '작동 방식' },
+  { id: 'value', href: '#value', label: '가치', group: '프로젝트' },
+  { id: 'status', href: '#status', label: '현재 상태', group: '프로젝트' },
 ];
-const contextGroups = [
-  { label: '이해하기', items: sectionLinks.slice(0, 2) },
-  { label: '작동 방식', items: sectionLinks.slice(2, 4) },
-  { label: '프로젝트', items: sectionLinks.slice(4) },
-];
+const bodySource = project.body ?? '';
+const sectionLinks = allSectionLinks.filter(({ id }) => bodySource.includes(`id="${id}"`));
+const groupLabels = ['이해하기', '작동 방식', '프로젝트'];
+const contextGroups = groupLabels
+  .map((label) => ({
+    label,
+    items: sectionLinks.filter((item) => item.group === label).map(({ href, label: itemLabel }) => ({ href, label: itemLabel })),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <BaseLayout title={`${project.data.title} — 프로젝트`} description={project.data.summary}>

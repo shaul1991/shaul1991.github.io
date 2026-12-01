@@ -1,0 +1,18 @@
+# 김지훈 (Shaul Kim) — 백엔드 · AI 프로덕트 엔지니어
+
+> 끊임없는 학습과 협업으로 도메인·비즈니스 문제를 정의하고 해결하는 백엔드 · AI 프로덕트 엔지니어 김지훈의 포트폴리오, 이력서, 주간 오픈소스 프로젝트 및 기술 블로그입니다.
+
+## 핵심 페이지
+
+- [홈 (포트폴리오)](https://shaul1991.github.io/): 대표 백엔드·AI 프로덕트 성과, 오픈소스, 최근 글
+- [웹 이력서](https://shaul1991.github.io/resume): 경력 요약, 주요 기술, 회사별 경력, 오픈소스, 학력·활동
+- [프로젝트](https://shaul1991.github.io/projects): 주 1회 공개하는 오픈소스 및 라이브 프로덕트 목록
+- [기술 블로그](https://shaul1991.github.io/blog): AI 협업, SDD, 에이전트 운영 기록
+
+## 주요 오픈소스 · 프로덕트
+
+- [Search Visibility](https://shaul1991.github.io/projects/search-visibility): Zero-dependency Node.js 18+ SEO·AI 검색 가시성 진단 CLI, BFS 크롤러, 로컬 stdio MCP 서버, 라이브 웹 체크리스트 (`https://search-visibility.js.org/`)
+- [BYO-UI](https://shaul1991.github.io/projects/byo-ui): Page-Scoped Client-Hosted UI 오픈소스 레퍼런스 서버, Cloudflare Worker 데모, Chrome 확장 (`https://byo-ui.io/`)
+- [k8s-guard](https://shaul1991.github.io/projects/k8s-guard): Kubernetes YAML·Dockerfile·Terraform 운영·보안·비용 정적 감사 CLI & MCP 서버
+- [lnkib.com](https://shaul1991.github.io/projects/lnkib): Instagram 댓글 키워드 공개 답글·자동 DM·링크인바이오 크리에이터 운영 자동화 서비스
+- [LocalMind](https://shaul1991.github.io/projects/localmind): 개인 기록에서 필요한 맥락을 찾아 이어 주는 MCP 기반 개인 지식 시스템
