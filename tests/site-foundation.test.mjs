@@ -14,13 +14,12 @@ test('토큰 기반 SCSS 디자인 시스템을 제공한다', () => {
   assert.match(tokens, /\[data-theme='dark'\]/);
 });
 
-test('홈 페이지는 실제 프로젝트와 최근 글을 보여준다', () => {
+test('홈 페이지는 대표 경력과 활성 프로젝트를 보여주고 글 섹션은 숨긴다', () => {
   const page = read('src/pages/index.astro');
 
   assert.match(page, /<Header/);
   assert.match(page, /<ProjectCard/);
-  assert.match(page, /getCollection\('posts'\)/);
-  assert.match(page, /<PostPreview/);
+  assert.doesNotMatch(page, /#recent-posts/);
   assert.doesNotMatch(page, /아직 공개한 글이 없습니다/);
 });
 
@@ -444,7 +443,7 @@ test('첫 글은 LocalMind 기록에 근거한 작업 흐름과 의사결정 방
   const definedTokens = new Set([...tokenSource.matchAll(/(--[\w-]+):/g)].map(([, token]) => token));
   const usedTokens = [...`${blogDetail}\n${articleNavigation}`.matchAll(/var\((--[\w-]+)/g)].map(([, token]) => token);
   assert.deepEqual(usedTokens.filter((token) => !definedTokens.has(token)), []);
-  assert.match(home, /getCollection\('posts'\)/);
+  assert.doesNotMatch(home, /#recent-posts/);
   assert.doesNotMatch(blogIndex, /아직 공개한 글이 없습니다/);
 });
 

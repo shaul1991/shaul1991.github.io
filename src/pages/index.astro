@@ -3,8 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import PostPreview from '../components/PostPreview.astro';
-import { comparePostsNewestFirst } from '../lib/post-order.mjs';
 
 const featuredOrder = ['search-visibility', 'lnkib'];
 const projects = (await getCollection('projects'))
@@ -14,10 +12,6 @@ const projects = (await getCollection('projects'))
     const bi = featuredOrder.indexOf(b.id);
     return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
   });
-
-const posts = (await getCollection('posts'))
-  .sort(comparePostsNewestFirst)
-  .slice(0, 4);
 
 const highlights = [
   {
@@ -52,7 +46,6 @@ const contextGroups = [
     items: [
       { href: '#highlights', label: '대표 경력 하이라이트' },
       { href: '#recent-projects', label: '오픈소스 · 프로젝트' },
-      { href: '#recent-posts', label: '최근 글' },
     ],
   },
   {
@@ -122,19 +115,6 @@ const contextGroups = [
       </div>
       <div class="project-grid">
         {projects.map(({ data, id }) => <ProjectCard {...data} href={`/projects/${id}`} />)}
-      </div>
-    </section>
-
-    <section id="recent-posts" class="section container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">WRITING · NOTES</p>
-          <h2>최근 글</h2>
-        </div>
-        <a class="text-link" href="/blog">모든 글 →</a>
-      </div>
-      <div class="post-list">
-        {posts.map(({ data, id }) => <PostPreview {...data} slug={id} />)}
       </div>
     </section>
   </main>
@@ -279,7 +259,6 @@ const contextGroups = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
   }
-  .post-list { border-bottom: 1px solid var(--color-line); }
 
   @media (max-width: 44rem) {
     .highlight-grid, .project-grid { grid-template-columns: 1fr; }

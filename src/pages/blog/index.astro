@@ -11,7 +11,7 @@ const seriesFilters = [...new Set(posts.flatMap(({ data }) => data.series ? [dat
   .sort((a, b) => a.localeCompare(b, 'ko'));
 ---
 
-<BaseLayout title="글 — Shaul Kim" description="실제 작업과 의사결정에서 얻은 내용을 기록합니다.">
+<BaseLayout title="글 — Shaul Kim" description="실제 작업과 의사결정에서 얻은 내용을 기록합니다." noindex={true}>
   <Header />
   <main class="container section">
     <header class="page-header">
