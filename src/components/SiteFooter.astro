@@ -28,27 +28,44 @@ const year = new Date().getFullYear();
       'copyright copyright';
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    padding-block: var(--space-8);
+    padding-block: var(--space-10) var(--space-12);
     border-top: 1px solid var(--color-line);
   }
-  .footer-intro { display: grid; grid-area: intro; gap: var(--space-2); }
+  .footer-intro { display: grid; grid-area: intro; gap: var(--space-1); }
   .footer-intro strong {
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 400;
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   .footer-intro p, .footer-copyright { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
   nav { grid-area: action; }
   nav a {
     display: inline-flex;
-    min-height: 3rem;
+    min-height: 2.5rem;
     align-items: center;
+    gap: 0.25rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
     font-size: var(--text-sm);
-    font-weight: 800;
+    font-weight: 500;
     text-decoration: none;
   }
-  nav span { color: var(--color-accent-strong); }
-  .footer-copyright { grid-area: copyright; margin-top: var(--space-8); font-size: var(--text-xs); }
+  nav a:hover {
+    background: var(--color-surface-subtle);
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  nav span { color: var(--color-muted); transition: transform 150ms var(--ease-out); }
+  nav a:hover span { color: var(--color-accent-strong); transform: translate(1px, -1px); }
+  .footer-copyright {
+    grid-area: copyright;
+    margin-top: var(--space-8);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
 
   @media (max-width: 38rem) {
     .footer-inner {
@@ -58,7 +75,7 @@ const year = new Date().getFullYear();
         'copyright';
       grid-template-columns: 1fr;
     }
-    nav { margin-top: var(--space-6); }
+    nav { margin-top: var(--space-5); }
     .footer-copyright { margin-top: var(--space-8); }
   }
 </style>

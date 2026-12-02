@@ -19,13 +19,13 @@ const { previous, next, allPostsHref = '/blog' } = Astro.props;
       <nav class="series-nav" aria-label="시리즈 글 이동">
         {previous && (
           <a class="previous" href={previous.href}>
-            <small>이전 글</small>
+            <small>← 이전 글</small>
             <strong>{previous.title}</strong>
           </a>
         )}
         {next && (
           <a class="next" href={next.href}>
-            <small>다음 글</small>
+            <small>다음 글 →</small>
             <strong>{next.title}</strong>
           </a>
         )}
@@ -42,31 +42,39 @@ const { previous, next, allPostsHref = '/blog' } = Astro.props;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
-    max-width: 50rem;
-    padding-bottom: var(--space-16);
+    max-width: 46rem;
+    padding-bottom: var(--space-12);
     margin-inline: auto;
   }
   .series-nav a {
     display: grid;
     gap: var(--space-2);
     min-width: 0;
-    padding: var(--space-6);
+    padding: var(--space-5);
     background: var(--color-surface-raised);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     text-decoration: none;
+    transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+  }
+  .series-nav a:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-card);
   }
   .series-nav small {
-    color: var(--color-accent-strong);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
-    font-weight: 800;
+    font-weight: 500;
   }
   .series-nav strong {
     overflow-wrap: anywhere;
+    color: var(--color-ink);
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 400;
-    line-height: 1.25;
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
   }
   .series-nav .next {
     grid-column: 2;
@@ -76,7 +84,13 @@ const { previous, next, allPostsHref = '/blog' } = Astro.props;
     padding-block: var(--space-12) var(--space-24);
     border-top: 1px solid var(--color-line);
   }
-  .article-footer a { font-weight: 800; }
+  .article-footer a {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .article-footer a:hover { color: var(--color-ink); }
 
   @media (max-width: 38rem) {
     .series-nav {
