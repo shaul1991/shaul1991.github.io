@@ -6,9 +6,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import PostPreview from '../components/PostPreview.astro';
 import { comparePostsNewestFirst } from '../lib/post-order.mjs';
 
-const featuredOrder = ['search-visibility', 'k8s-guard', 'lnkib', 'localmind'];
+const featuredOrder = ['search-visibility', 'lnkib'];
 const projects = (await getCollection('projects'))
-  .filter(({ data }) => data.featured)
+  .filter(({ data }) => data.featured && data.status !== 'deprecated')
   .sort((a, b) => {
     const ai = featuredOrder.indexOf(a.id);
     const bi = featuredOrder.indexOf(b.id);
@@ -42,7 +42,7 @@ const highlights = [
     index: '04',
     company: '주 1회 오픈소스 · 실용 도구 공개',
     title: '배운 것을 동작하는 도구로 검증하고 공유',
-    detail: 'Search Visibility(94 tests), k8s-guard, lnkib.com 등 실무와 생태계에 도움이 되는 도구를 매주 직접 만들어 공개합니다.',
+    detail: 'Search Visibility(94 tests), lnkib.com 등 실무와 생태계에 도움이 되는 오픈소스와 라이브 프로덕트를 직접 만들어 공개·운영합니다.',
   },
 ];
 

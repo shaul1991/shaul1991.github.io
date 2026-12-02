@@ -29,6 +29,7 @@ const projects = defineCollection({
     repository: z.string().url().optional(),
     facts: z.array(z.string()).max(3).optional(),
     initials: z.string().min(1).max(3).optional(),
+    status: z.enum(['active', 'deprecated']).default('active'),
     featured: z.boolean().default(false),
   }),
 });

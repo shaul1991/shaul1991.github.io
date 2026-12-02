@@ -12,6 +12,5 @@
 ## 주요 오픈소스 · 프로덕트
 
 - [Search Visibility](https://shaul1991.github.io/projects/search-visibility): Zero-dependency Node.js 18+ SEO·AI 검색 가시성 진단 CLI, BFS 크롤러, 로컬 stdio MCP 서버, 라이브 웹 체크리스트 (`https://search-visibility.js.org/`)
-- [k8s-guard](https://shaul1991.github.io/projects/k8s-guard): Kubernetes YAML·Dockerfile·Terraform 운영·보안·비용 정적 감사 CLI & MCP 서버
 - [lnkib.com](https://shaul1991.github.io/projects/lnkib): Instagram 댓글 키워드 공개 답글·자동 DM·링크인바이오 크리에이터 운영 자동화 서비스
-- [LocalMind](https://shaul1991.github.io/projects/localmind): 개인 기록에서 필요한 맥락을 찾아 이어 주는 MCP 기반 개인 지식 시스템
+- [LocalMind (Deprecated)](https://shaul1991.github.io/projects/localmind): 개인 기록에서 필요한 맥락을 찾아 이어 주는 MCP 기반 개인 지식 시스템 (아카이브)

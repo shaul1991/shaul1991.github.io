@@ -4,18 +4,23 @@ interface Props {
   summary: string;
   year: string;
   stack: string[];
+  status?: 'active' | 'deprecated';
   href?: string;
   url?: string;
 }
 
-const { title, summary, year, stack, href, url } = Astro.props;
+const { title, summary, year, stack, status = 'active', href, url } = Astro.props;
 const destination = href ?? url;
 const isExternal = Boolean(url && !href);
+const isDeprecated = status === 'deprecated';
 ---
 
-<article class="project-card">
+<article class:list={['project-card', { 'is-deprecated': isDeprecated }]}>
   <div class="project-top">
-    <span class="project-year">{year}</span>
+    <div class="project-meta-left">
+      <span class="project-year">{year}</span>
+      {isDeprecated && <span class="status-badge">DEPRECATED</span>}
+    </div>
     {destination && (
       <span class="project-arrow" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
     )}
@@ -48,12 +53,34 @@ const isExternal = Boolean(url && !href);
     border-color: var(--color-line-strong);
     box-shadow: var(--shadow-card);
   }
+  .project-card.is-deprecated {
+    background: var(--color-surface);
+    border-style: dashed;
+    opacity: 0.85;
+  }
+  .project-card.is-deprecated:hover { opacity: 1; }
   .project-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     margin-bottom: var(--space-3);
+  }
+  .project-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .status-badge {
+    padding: 0.1rem 0.45rem;
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
   }
   .project-year {
     color: var(--color-muted);

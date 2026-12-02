@@ -3,7 +3,8 @@ title: LocalMind
 summary: AI가 매번 나를 처음 만나는 것처럼 시작하지 않도록, 흩어진 기록에서 지금 필요한 맥락을 찾아 이어 주는 개인 지식 시스템.
 year: '2026'
 stack: [Python, MCP, Semantic Search]
-featured: true
+featured: false
+status: deprecated
 repository: https://github.com/shaul1991/localmind
 facts: [직접 사용하며 개선 중, 단일 기기 · 선택적 서버, 2026년 시작]
 initials: LM

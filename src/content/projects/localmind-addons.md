@@ -3,7 +3,8 @@ title: localmind-addons
 summary: LocalMind의 기억을 실제 AI 작업 방식에 연결해, 결정과 검증 맥락이 세션·모델·시간을 넘어 이어지게 하는 선택 설치형 애드온 모음.
 year: '2026'
 stack: [Markdown, MCP, AI Skills]
-featured: true
+featured: false
+status: deprecated
 facts: [직접 사용하며 개선 중, 애드온별 선택 설치, 4개 active 애드온]
 initials: LA
 ---
