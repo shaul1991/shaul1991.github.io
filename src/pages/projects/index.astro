@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
-const projectOrder = ['k8s-guard', 'search-visibility', 'byo-ui', 'lnkib', 'localmind', 'localmind-addons'];
+const projectOrder = ['k8s-guard', 'search-visibility', 'lnkib', 'localmind', 'localmind-addons'];
 const projects = (await getCollection('projects')).sort((a, b) => {
   const ai = projectOrder.indexOf(a.id);
   const bi = projectOrder.indexOf(b.id);

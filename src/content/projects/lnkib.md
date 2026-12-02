@@ -24,8 +24,8 @@ initials: LK
       <p>Instagram 웹훅과 공식 Graph API를 연동해 댓글 키워드 매칭, 공개 답글, 자동 DM 발송을 실제 운영 계정에서 검증했습니다.</p>
     </article>
     <article class="value-card">
-      <h3>링크인바이오 & BYO-UI 샌드박스</h3>
-      <p>기본 템플릿 바이오 페이지와 함께 화이트리스트 기반 격리 iframe·CSP 샌드박스 커스텀 UI 모드를 지원합니다.</p>
+      <h3>링크인바이오 페이지</h3>
+      <p>크리에이터 프로필과 주요 링크, 자동 DM 랜딩을 연결하는 기본 템플릿 바이오 페이지와 격리된 커스텀 UI 모드를 지원합니다.</p>
     </article>
     <article class="value-card">
       <h3>무중단 배포와 운영 감시</h3>

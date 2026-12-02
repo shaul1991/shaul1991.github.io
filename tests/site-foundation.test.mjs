@@ -262,7 +262,6 @@ test('실제 글과 실제 프로젝트만 콘텐츠 컬렉션에 남는다', ()
     'verification-checklist.md',
   ]);
   assert.deepEqual(projects, [
-    'byo-ui.md',
     'k8s-guard.md',
     'lnkib.md',
     'localmind-addons.md',
@@ -555,7 +554,7 @@ test('웹 이력서 페이지(/resume)와 헤더 탐색, 공개 오픈소스 프
   assert.match(resume, /@media print/);
   assert.doesNotMatch(resume, /010-4508|4508-7885/);
 
-  for (const slug of ['search-visibility', 'byo-ui', 'k8s-guard', 'lnkib']) {
+  for (const slug of ['search-visibility', 'k8s-guard', 'lnkib']) {
     assert.equal(existsSync(new URL(`../src/content/projects/${slug}.md`, import.meta.url)), true);
   }
 
