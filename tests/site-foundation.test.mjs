@@ -548,7 +548,8 @@ test('웹 이력서 페이지(/resume)와 헤더 탐색, 공개 오픈소스 프
   assert.match(home, /대표 엔지니어링 성과/);
   assert.match(resume, /AI 프로덕트 엔지니어/);
   assert.match(resume, /끊임없는 학습과 협업으로 가치를 창출하는 백엔드 개발자/);
-  assert.match(resume, /매주 1개씩/);
+  assert.doesNotMatch(home, /매주 1개씩|주 1회/);
+  assert.doesNotMatch(resume, /매주 1개씩|주 1회/);
   assert.match(resume, /@media print/);
   assert.doesNotMatch(resume, /010-4508|4508-7885/);
 
